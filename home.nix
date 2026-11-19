@@ -1,0 +1,69 @@
+{ pkgs, ... }:
+{
+  imports = [
+    ./home/hyprland.nix
+    ./home/kitty.nix
+    ./home/shell.nix
+    ./home/waybar.nix
+    ./home/wofi.nix
+    ./home/dev.nix
+    ./home/gtk.nix
+    ./home/notifications.nix
+    ./home/lock.nix
+    ./home/neovim.nix
+  ];
+
+  home.username = "deku";
+  home.homeDirectory = "/home/deku";
+  home.stateVersion = "25.11";
+  programs.home-manager.enable = true;
+
+  home.packages = with pkgs; [
+    # languages and build (gcc/make live in home/neovim.nix)
+    go
+    zig
+    python3
+    cmake
+    gdb
+    # containers and k8s
+    kubectl
+    kind
+    kubernetes-helm
+    docker-compose
+    # git and CLI
+    gh
+    httpie
+    postgresql
+    ripgrep
+    fd
+    unzip
+    # desktop
+    swww
+    grim
+    slurp
+    wl-clipboard
+    brightnessctl
+    playerctl
+    pavucontrol
+    pulsemixer
+    syncthing
+    firefox
+    claude-code
+  ];
+
+  # Keep YOUR real name/email here (copy them from your old home.nix).
+  programs.git = {
+    enable = true;
+    settings.user = {
+      name = "spray8x";
+      email = "xqak@proton.me";
+    };
+  };
+
+  programs.neovim = {
+    enable = true;
+    defaultEditor = true;
+    viAlias = true;
+    vimAlias = true;
+  };
+}

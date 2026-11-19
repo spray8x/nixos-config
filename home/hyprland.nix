@@ -111,8 +111,7 @@ in
         "$mod, N, exec, makoctl dismiss"
         "$mod SHIFT, N, exec, makoctl restore"
 
-        ", Print, exec, grim -g \"$(slurp)\" - | wl-copy"
-        "SHIFT, Print, exec, grim - | wl-copy"
+        # screenshot binds live in home/screenshot.nix
       ]
       ++ (builtins.concatLists (
         builtins.genList (

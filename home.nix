@@ -11,6 +11,7 @@
     ./home/notifications.nix
     ./home/lock.nix
     ./home/neovim.nix
+    ./home/screenshot.nix
   ];
 
   home.username = "deku";

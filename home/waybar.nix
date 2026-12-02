@@ -165,7 +165,7 @@ in
         padding: 0 14px;
         margin: 0 3px;
         border-radius: 16px;
-        color: ${p.text};
+        color: ${p.onFill};
       }
 
       #clock { background: ${p.pinkF}; }
@@ -174,7 +174,7 @@ in
       #pulseaudio { background: ${p.peachF}; }
       #network { background: ${p.mintF}; }
       #battery { background: ${p.mintF}; }
-      #tray { background: alpha(${p.base}, 0.88); }
+      #tray { background: alpha(${p.base}, 0.88); color: ${p.text}; }
 
       #pulseaudio.muted { background: ${p.surface}; color: ${p.muted}; }
       #network.disconnected { background: ${p.surface}; color: ${p.muted}; }

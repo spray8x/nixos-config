@@ -3,7 +3,7 @@ let
   p = import ./palette.nix;
   r = p.raw;
   # Same (git-tracked) wallpaper as the desktop, blurred behind the clock.
-  wall = ../wallpapers/pastel.jpg;
+  wall = ../wallpapers/anime-cloud.jpg; # wallhaven.cc/w/yqkl97
   font = "JetBrainsMono Nerd Font";
 in
 {

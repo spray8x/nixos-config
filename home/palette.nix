@@ -1,35 +1,41 @@
-# Pastel palette derived from the wallpaper (lavender #eecaf6, orchid #d186d5, magenta #c957ba).
+# Dark pastel palette: deep plum surfaces (same #1d1428 as the TTY / Ly console in
+# pastel.nix) with the wallpaper's pastels as accents.
 #
-# Light theme. Two tiers of accent colours:
-#   * deep colours  -> used for TEXT (all >= 4.5:1 contrast on `base`)
+# The previous light theme lives in palette-light.nix (same keys). To go back to it,
+# swap the file contents or change the imports to `import ./palette-light.nix`.
+#
+# Two tiers of accent colours:
+#   * text accents  -> bright pastels used for TEXT (all >= 7:1 on `base`)
 #   * "F" fills     -> pastel colours used for backgrounds, borders, bar chips
+#   * onFill        -> text colour to put ON a pastel fill (dark, since fills are light)
 #
 # Import from a module with:  let p = import ./palette.nix; in ...
-#   p.base           -> "#f7e6fb"
-#   p.raw.base       -> "f7e6fb"   (no '#', for hyprland rgba() and fish)
+#   p.base           -> "#1d1428"
+#   p.raw.base       -> "1d1428"   (no '#', for hyprland rgba() and fish)
 let
   c = {
     # surfaces
-    base = "#f7e6fb";
-    mantle = "#f0d4f6";
-    surface = "#e6bfee";
-    overlay = "#d9a8e3";
+    base = "#1d1428";
+    mantle = "#170f20";
+    surface = "#2e2140";
+    overlay = "#4a3863";
 
     # text
-    text = "#3f2a56";
-    subtext = "#5f4a7c";
-    muted = "#7d6698";
+    text = "#ecdff5";
+    subtext = "#c9b4df";
+    muted = "#9a85b3";
+    onFill = "#1d1428";
 
-    # deep accents (text)
-    pink = "#b82b72";
-    magenta = "#9c2f8e";
-    purple = "#6f45b8";
-    blue = "#36649f";
-    green = "#217555";
-    orange = "#a44f1c";
-    yellow = "#7f5f0f";
-    red = "#bd3158";
-    cyan = "#1a6e7c";
+    # text accents
+    pink = "#ff8fc6";
+    magenta = "#e58ad8";
+    purple = "#c3a6ee";
+    blue = "#8fb4f0";
+    green = "#8fdcc0";
+    orange = "#ffb89a";
+    yellow = "#f5d58a";
+    red = "#f58aa8";
+    cyan = "#9adfe6";
 
     # pastel fills (backgrounds, borders)
     pinkF = "#ff7eb6";

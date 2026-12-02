@@ -2,8 +2,8 @@
 let
   p = import ./palette.nix;
   r = p.raw;
-  # Flakes only see git-tracked files: `git add wallpapers/pastel.jpg` before rebuilding.
-  wall = ../wallpapers/pastel.jpg;
+  # Flakes only see git-tracked files: `git add wallpapers/<file>` before rebuilding.
+  wall = ../wallpapers/anime-cloud.jpg; # wallhaven.cc/w/yqkl97
 in
 {
   wayland.windowManager.hyprland = {
@@ -54,7 +54,7 @@ in
           size = 8;
           passes = 3;
           noise = 0.02;
-          brightness = 1.05;
+          brightness = 0.85;
           vibrancy = 0.2;
         };
         shadow = {
@@ -89,47 +89,7 @@ in
         allow_session_lock_restore = true;
       };
 
-      bind = [
-        "$mod, Return, exec, $terminal"
-        "$mod, D, exec, $menu"
-        "$mod, Q, killactive"
-        "$mod SHIFT, E, exit"
-        "$mod, F, fullscreen"
-        "$mod, V, togglefloating"
-
-        "$mod, H, movefocus, l"
-        "$mod, L, movefocus, r"
-        "$mod, K, movefocus, u"
-        "$mod, J, movefocus, d"
-
-        "$mod SHIFT, H, movewindow, l"
-        "$mod SHIFT, L, movewindow, r"
-        "$mod SHIFT, K, movewindow, u"
-        "$mod SHIFT, J, movewindow, d"
-
-        "$mod, X, exec, pidof hyprlock || hyprlock"
-        "$mod, N, exec, makoctl dismiss"
-        "$mod SHIFT, N, exec, makoctl restore"
-
-        # screenshot binds live in home/screenshot.nix
-      ]
-      ++ (builtins.concatLists (
-        builtins.genList (
-          i:
-          let
-            ws = toString (i + 1);
-          in
-          [
-            "$mod, ${ws}, workspace, ${ws}"
-            "$mod SHIFT, ${ws}, movetoworkspace, ${ws}"
-          ]
-        ) 9
-      ));
-
-      bindm = [
-        "$mod, mouse:272, movewindow"
-        "$mod, mouse:273, resizewindow"
-      ];
+      # keyboard binds live in home/keybinds.nix, screenshot binds in home/screenshot.nix
 
       # repeat while held
       bindel = [

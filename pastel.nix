@@ -5,6 +5,11 @@
 # (and `git add nixos/pastel.nix`, since flakes ignore untracked files)
 { ... }:
 {
+  # ------------------------------------------------------------------ dark mode
+  # Lets Home Manager write the "prefer-dark" setting (home/gtk.nix) that GTK, Firefox,
+  # Obsidian and the xdg-desktop-portal read.
+  programs.dconf.enable = true;
+
   # ---------------------------------------------------------------- lock screen
   # Without this, hyprlock has no PAM service and can never accept your password.
   security.pam.services.hyprlock = { };

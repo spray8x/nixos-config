@@ -3,6 +3,7 @@
   imports = [ 
       ./hardware-configuration.nix
       ./pastel.nix
+      ./power.nix
     ];
 
   boot.loader.systemd-boot.enable = true;
@@ -35,11 +36,12 @@
   programs.hyprland.enable = true;
   services.displayManager.ly.enable = true;
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
-
   virtualisation.docker = {
     enable = true;
     package = pkgs.docker_29;
+    enableOnBoot = false; # start on first `docker` command (socket activation) instead of idling all day
   };
+
   nixpkgs.config.allowUnfree = true;
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   programs.nix-ld.enable = true;

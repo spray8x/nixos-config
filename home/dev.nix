@@ -69,15 +69,15 @@ in
   '';
 
   # ------------------------------------------------------------ fastfetch
-  # Colours are raw ANSI RGB: 38;2;R;G;B  (pink #b82b72, purple #6f45b8, magenta #9c2f8e)
+  # Colours are raw ANSI RGB: 38;2;R;G;B  (pink #ff8fc6, purple #c3a6ee)
   programs.fastfetch = {
     enable = true;
     settings = {
       logo = {
         source = "nixos_small";
         color = {
-          "1" = "38;2;184;43;114";
-          "2" = "38;2;111;69;184";
+          "1" = "38;2;255;143;198";
+          "2" = "38;2;195;166;238";
         };
         padding = {
           right = 3;
@@ -86,8 +86,8 @@ in
       display = {
         separator = "  ";
         color = {
-          keys = "38;2;111;69;184";
-          title = "38;2;184;43;114";
+          keys = "38;2;195;166;238";
+          title = "38;2;255;143;198";
         };
       };
       modules = [
@@ -163,7 +163,7 @@ in
           bgColor = "default";
           buttonFgColor = p.text;
           buttonBgColor = p.surface;
-          buttonFocusFgColor = p.text;
+          buttonFocusFgColor = p.onFill;
           buttonFocusBgColor = p.pinkF;
           labelFgColor = p.pink;
           fieldFgColor = p.text;

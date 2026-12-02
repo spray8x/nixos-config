@@ -34,29 +34,30 @@ in
       inactive_border_color = p.overlay;
 
       # tabs
-      active_tab_foreground = p.text;
+      active_tab_foreground = p.onFill;
       active_tab_background = p.pinkF;
       inactive_tab_foreground = p.subtext;
       inactive_tab_background = p.surface;
       tab_bar_background = p.mantle;
 
-      # ANSI 0-7 (deep, readable on the light base) and 8-15 (slightly brighter)
-      color0 = "#5f4a7c";
-      color8 = "#7d6698";
+      # ANSI 0-7 (pastels, readable on the dark base) and 8-15 (brighter)
+      # Matches console.colors in pastel.nix so TTYs and kitty look the same.
+      color0 = p.overlay;
+      color8 = "#6b5788";
       color1 = p.red;
-      color9 = "#d6446c";
+      color9 = "#ff9cc4";
       color2 = p.green;
-      color10 = "#288c67";
+      color10 = "#a6e8d0";
       color3 = p.yellow;
-      color11 = "#a07a1c";
+      color11 = "#ffe3a0";
       color4 = p.blue;
-      color12 = "#4c7fc0";
-      color5 = p.magenta;
-      color13 = "#bf48ae";
+      color12 = "#a9c7f7";
+      color5 = p.purple;
+      color13 = p.pinkF;
       color6 = p.cyan;
-      color14 = "#2f90a0";
-      color7 = "#a58fc0";
-      color15 = "#c9b4df";
+      color14 = "#b0e8ee";
+      color7 = p.subtext;
+      color15 = "#f7e6fb";
     };
   };
 }

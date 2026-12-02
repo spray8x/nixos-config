@@ -72,7 +72,7 @@ in
         margin-left: 8px;
       }
       #text:selected {
-        color: ${p.text};
+        color: ${p.onFill};
       }
     '';
   };

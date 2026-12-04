@@ -12,6 +12,7 @@
   #Networking
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
+  programs.kdeconnect.enable = true; # also opens ports 1714-1764
   # Syncthing: sync (TCP+UDP/QUIC) and local discovery
   networking.firewall.allowedTCPPorts = [ 22000 ];
   networking.firewall.allowedUDPPorts = [ 22000 21027 ];

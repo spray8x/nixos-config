@@ -2,6 +2,8 @@
 # Press  SUPER + /  for a searchable list of every bind.
 #
 #   SUPER                     -> focus / switch           (H J K L or arrows)
+#   SUPER + arrows            -> on a FLOATING window: move it (hold to repeat); else focus
+#   SUPER + SHIFT + Return    -> master layout: swap the focused window into the master slot
 #   SUPER + SHIFT             -> move / send               (window, or into/out of a tab group)
 #   SUPER + ALT               -> resize                    (hold to repeat)
 #   SUPER + CTRL              -> nudge a floating window   (hold to repeat)
@@ -39,10 +41,30 @@ let
     '';
   };
 
+  # SUPER + arrow: move the window if it is floating, otherwise move focus.
+  arrow = pkgs.writeShellApplication {
+    name = "hypr-arrow";
+    runtimeInputs = [ pkgs.jq ];
+    text = ''
+      case "$1" in
+        l) step="-40 0" ;; r) step="40 0" ;; u) step="0 -40" ;; d) step="0 40" ;;
+        *) echo "usage: hypr-arrow l|r|u|d" >&2; exit 1 ;;
+      esac
+      if [ "$(hyprctl -j activewindow | jq -r '.floating')" = "true" ]; then
+        hyprctl dispatch moveactive "$step"
+      else
+        hyprctl dispatch movefocus "$1"
+      fi
+    '';
+  };
+
   # Switch the tiling layout between dwindle (spiral) and master (one big + stack).
   layoutToggle = pkgs.writeShellApplication {
     name = "hypr-layout-toggle";
-    runtimeInputs = [ pkgs.jq pkgs.libnotify ];
+    runtimeInputs = [
+      pkgs.jq
+      pkgs.libnotify
+    ];
     text = ''
       cur="$(hyprctl -j getoption general:layout | jq -r '.str')"
       next=dwindle; [ "$cur" = dwindle ] && next=master
@@ -54,7 +76,10 @@ let
   # SUPER + / : every bind, rendered from Hyprland itself so it never goes stale.
   cheatsheet = pkgs.writeShellApplication {
     name = "hypr-keys";
-    runtimeInputs = [ pkgs.jq pkgs.util-linux ];
+    runtimeInputs = [
+      pkgs.jq
+      pkgs.util-linux
+    ];
     text = ''
       hyprctl -j binds | jq -r '
         .[] | select(.mouse | not) |
@@ -89,7 +114,13 @@ let
   };
 in
 {
-  home.packages = [ raise floatFocus layoutToggle cheatsheet ];
+  home.packages = [
+    raise
+    arrow
+    floatFocus
+    layoutToggle
+    cheatsheet
+  ];
 
   wayland.windowManager.hyprland.settings = {
     # ------------------------------------------------------- hide the mouse
@@ -114,91 +145,103 @@ in
     };
 
     # ------------------------------------------------------------------ binds
-    bind =
-      [
-        # apps
-        "$mod, Return, exec, $terminal"
-        "$mod, D, exec, $menu"
-        "$mod, B, exec, hypr-raise firefox firefox" # focus Firefox, or open it
-        "$mod SHIFT, B, exec, firefox --new-window"
-        "$mod, O, exec, hypr-raise obsidian obsidian" # focus Obsidian, or open it
-        "$mod, slash, exec, hypr-keys" # cheat sheet
+    bind = [
+      # apps
+      "$mod, Return, exec, $terminal"
+      "$mod, D, exec, $menu"
+      "$mod, B, exec, hypr-raise firefox firefox" # focus Firefox, or open it
+      "$mod SHIFT, B, exec, firefox --new-window"
+      "$mod, O, exec, hypr-raise obsidian obsidian" # focus Obsidian, or open it
+      "$mod, slash, exec, hypr-keys" # cheat sheet
 
-        # session
-        "$mod, Q, killactive"
-        "$mod SHIFT, E, exit"
-        "$mod, X, exec, pidof hyprlock || hyprlock"
-        "$mod, N, exec, makoctl dismiss"
-        "$mod SHIFT, N, exec, makoctl restore"
+      # session
+      "$mod, Q, killactive"
+      "$mod SHIFT, E, exit"
+      "$mod, X, exec, pidof hyprlock || hyprlock"
+      "$mod, N, exec, makoctl dismiss"
+      "$mod SHIFT, N, exec, makoctl restore"
 
-        # floating
-        "$mod, V, togglefloating"
-        "$mod SHIFT, V, exec, hyprctl --batch 'dispatch togglefloating; dispatch resizeactive exact 60% 65%; dispatch centerwindow'"
-        "$mod, C, centerwindow"
-        "$mod, space, exec, hypr-float-focus" # hop between floating and tiled windows
-        "$mod SHIFT, P, pin" # floating window follows you to every workspace
+      # floating
+      "$mod, V, togglefloating"
+      "$mod SHIFT, V, exec, hyprctl --batch 'dispatch togglefloating; dispatch resizeactive exact 60% 65%; dispatch centerwindow'"
+      "$mod, C, centerwindow"
+      "$mod, space, exec, hypr-float-focus" # hop between floating and tiled windows
+      "$mod SHIFT, P, pin" # floating window follows you to every workspace
 
-        # views
-        "$mod, F, fullscreen, 0" # real fullscreen
-        "$mod SHIFT, F, fullscreen, 1" # maximise, keep bar + gaps
-        "$mod, M, exec, hypr-layout-toggle" # dwindle <-> master
-        "$mod, T, layoutmsg, togglesplit" # dwindle: flip split direction
-        "$mod, P, pseudo" # dwindle: keep window's own size inside its tile
+      # views
+      "$mod, F, fullscreen, 0" # real fullscreen
+      "$mod SHIFT, F, fullscreen, 1" # maximise, keep bar + gaps
+      "$mod, M, exec, hypr-layout-toggle" # dwindle <-> master
+      "$mod, T, layoutmsg, togglesplit" # dwindle: flip split direction
+      "$mod, H, movefocus, l"
+      "$mod, J, movefocus, d"
+      "$mod, K, movefocus, u"
+      "$mod, L, movefocus, r"
+      "$mod, P, pseudo" # dwindle: keep window's own size inside its tile
+      "$mod SHIFT, Return, layoutmsg, swapwithmaster master" # master: promote focused window
+      "$mod CTRL, Return, layoutmsg, focusmaster" # master: jump to the master window
 
-        # focus cycling (includes floating windows)
-        "$mod, Tab, cyclenext"
-        "$mod, Tab, bringactivetotop"
-        "$mod SHIFT, Tab, cyclenext, prev"
-        "$mod SHIFT, Tab, bringactivetotop"
+      # focus cycling (includes floating windows)
+      "$mod, Tab, cyclenext"
+      "$mod, Tab, bringactivetotop"
+      "$mod SHIFT, Tab, cyclenext, prev"
+      "$mod SHIFT, Tab, bringactivetotop"
 
-        # tabs (Hyprland groups). SUPER+SHIFT+direction pushes a window into / out of a group.
-        "$mod, G, togglegroup"
-        "$mod, period, changegroupactive, f" # next tab
-        "$mod, comma, changegroupactive, b" # previous tab
-        "$mod CTRL, G, lockactivegroup, toggle"
+      # tabs (Hyprland groups). SUPER+SHIFT+direction pushes a window into / out of a group.
+      "$mod, G, togglegroup"
+      "$mod, period, changegroupactive, f" # next tab
+      "$mod, comma, changegroupactive, b" # previous tab
+      "$mod CTRL, G, lockactivegroup, toggle"
 
-        # workspaces
-        "$mod, 0, workspace, 10"
-        "$mod SHIFT, 0, movetoworkspace, 10"
-        "$mod, bracketright, workspace, r+1"
-        "$mod, bracketleft, workspace, r-1"
-        "$mod SHIFT, bracketright, movetoworkspace, r+1"
-        "$mod SHIFT, bracketleft, movetoworkspace, r-1"
-        "$mod, grave, workspace, previous" # back-and-forth
-        "$mod, S, togglespecialworkspace, scratch" # scratchpad
-        "$mod CTRL, S, movetoworkspace, special:scratch"
-      ]
-      # focus / move-or-tab, for HJKL and arrows
-      ++ perDir (
-        key: d: [
-          "$mod, ${key}, movefocus, ${d}"
-          "$mod SHIFT, ${key}, movewindoworgroup, ${d}"
-        ]
-      )
-      # 1-9: go to / send to
-      ++ builtins.concatLists (
-        builtins.genList (
-          i:
-          let
-            ws = toString (i + 1);
-          in
-          [
-            "$mod, ${ws}, workspace, ${ws}"
-            "$mod SHIFT, ${ws}, movetoworkspace, ${ws}"
-            "$mod CTRL, ${ws}, movetoworkspacesilent, ${ws}" # send without following
-          ]
-        ) 9
-      );
-
-    # held keys repeat: resize any window, nudge floating windows
-    binde = perDir (
+      # workspaces
+      "$mod, 0, workspace, 10"
+      "$mod SHIFT, 0, movetoworkspace, 10"
+      "$mod, bracketright, workspace, r+1"
+      "$mod, bracketleft, workspace, r-1"
+      "$mod SHIFT, bracketright, movetoworkspace, r+1"
+      "$mod SHIFT, bracketleft, movetoworkspace, r-1"
+      "$mod, grave, workspace, previous" # back-and-forth
+      "$mod, S, togglespecialworkspace, scratch" # scratchpad
+      "$mod CTRL, S, movetoworkspace, special:scratch"
+    ]
+    # focus / move-or-tab, for HJKL and arrows
+    ++ perDir (
       key: d: [
-        "$mod ALT, ${key}, resizeactive, ${resizeStep.${d}}"
-        "$mod CTRL, ${key}, moveactive, ${resizeStep.${d}}"
+        "$mod SHIFT, ${key}, movewindoworgroup, ${d}"
       ]
+    )
+    # 1-9: go to / send to
+    ++ builtins.concatLists (
+      builtins.genList (
+        i:
+        let
+          ws = toString (i + 1);
+        in
+        [
+          "$mod, ${ws}, workspace, ${ws}"
+          "$mod SHIFT, ${ws}, movetoworkspace, ${ws}"
+          "$mod CTRL, ${ws}, movetoworkspacesilent, ${ws}" # send without following
+        ]
+      ) 9
     );
 
-    # mouse fallback (SUPER + drag) for the rare time you do grab it
+    # held keys repeat: resize any window, nudge floating windows
+    binde =
+      # SUPER + arrows: move floating window, or focus if tiled.
+      [
+        "$mod, left, exec, hypr-arrow l"
+        "$mod, down, exec, hypr-arrow d"
+        "$mod, up, exec, hypr-arrow u"
+        "$mod, right, exec, hypr-arrow r"
+      ]
+      ++ perDir (
+        key: d: [
+          "$mod ALT, ${key}, resizeactive, ${resizeStep.${d}}"
+          "$mod CTRL, ${key}, moveactive, ${resizeStep.${d}}"
+        ]
+      );
+
+    # mouse: SUPER + left-drag moves (floating or tiled), SUPER + right-drag resizes
     bindm = [
       "$mod, mouse:272, movewindow"
       "$mod, mouse:273, resizewindow"

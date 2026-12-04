@@ -14,6 +14,7 @@
     ./home/neovim.nix
     ./home/screenshot.nix
     ./home/keybinds.nix
+    ./home/nightlight.nix
   ];
 
   home.username = "deku";
@@ -22,13 +23,12 @@
   programs.home-manager.enable = true;
   home.packages = with pkgs; [
     # languages and build (gcc/make live in home/neovim.nix)
-    go
-    zig
     python3
     cmake
     gdb
     jdk
     nodejs
+    cargo
     # containers and k8s
     kubectl
     kind
@@ -57,6 +57,7 @@
     obs-studio
     obsidian
     steam
+    kew
   ];
 
   # Keep YOUR real name/email here (copy them from your old home.nix).

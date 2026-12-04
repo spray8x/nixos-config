@@ -12,6 +12,9 @@
   #Networking
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
+  # Syncthing: sync (TCP+UDP/QUIC) and local discovery
+  networking.firewall.allowedTCPPorts = [ 22000 ];
+  networking.firewall.allowedUDPPorts = [ 22000 21027 ];
 
   time.timeZone = "Asia/Kolkata";
   i18n.defaultLocale = "en_IN";

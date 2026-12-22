@@ -15,6 +15,8 @@
     ./home/screenshot.nix
     ./home/keybinds.nix
     ./home/nightlight.nix
+    ./home/tasks.nix
+    ./home/music.nix
   ];
 
   home.username = "deku";

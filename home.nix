@@ -17,6 +17,7 @@
     ./home/nightlight.nix
     ./home/tasks.nix
     ./home/music.nix
+    ./home/brief.nix
   ];
 
   home.username = "deku";

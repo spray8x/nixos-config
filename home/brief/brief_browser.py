@@ -22,7 +22,8 @@ LOGIN = [
 ]
 
 READ = {
-    "proton_inbox": "https://mail.proton.me/u/0/inbox",
+    "proton_inbox": "https://mail.proton.me/u/1/inbox#category=primary",
+    "proton_newsletters": "https://mail.proton.me/u/1/inbox#category=newsletters",
     "linkedin_notifications": "https://www.linkedin.com/notifications/",
     "linkedin_messages": "https://www.linkedin.com/messaging/",
     "linkedin_invitations": "https://www.linkedin.com/mynetwork/invitation-manager/",
